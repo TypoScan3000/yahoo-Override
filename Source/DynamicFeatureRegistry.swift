@@ -67,11 +67,11 @@ extension DynamicFeatureRegistryError: LocalizedError {
     ///  be thrown and it will not be added.
     public func add(feature: AnyFeature, forced: Bool = false) throws {
 
-        /// We can't add a dynamic feature which conflicts which conflicts with a static one.
+        /// We can't add a dynamic feature which conflicts with a static one.
         guard !(super.features.contains(where: { return $0.label == feature.key })) else {
             throw DynamicFeatureRegistryError.staticFeatureAlreadyExists
         }
-        /// If the feature is already stored and `forced` is `false`, there is no reason to contine
+        /// If the feature is already stored and `forced` is `false`, there is no reason to continue
         guard dynamicFeatures[feature.key] == nil || forced else {
             throw DynamicFeatureRegistryError.dynamicFeatureAlreadyExists
         }

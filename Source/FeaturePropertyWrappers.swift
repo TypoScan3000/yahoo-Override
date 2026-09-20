@@ -47,9 +47,9 @@ protocol AnyFeatureFlag {
     }
 }
 
-/// Property wrapper for declaring a DyanmicFeature.
+/// Property wrapper for declaring a DynamicFeature.
 ///
-/// This property wrapper does not permit assigning an intitial value. See Rationale below
+/// This property wrapper does not permit assigning an initial value. See Rationale below
 /// for details.
 ///
 /// Here is how some DynamicFeature declarations could be represented using DynamicFeatureFlag:
@@ -71,7 +71,7 @@ protocol AnyFeatureFlag {
 /// Rationale: The type of wrappedValue (bool) must match the initial value
 /// set to the property when it is initialized as a instance variable. For example:
 /// `@DynamicFeatureFlag var myFlag = false`
-/// However since the default value of a DynamicFeature cannot by defintion be
+/// However since the default value of a DynamicFeature cannot by definition be
 /// determined at initialization time, this format falls apart when we try to provide
 /// the closure that DynamicFeature requires. Hence this:
 /// `let myFlag = DynamicFeature  { _ in /* work... */ true }`

@@ -36,7 +36,7 @@ import YMOverride
     /// (Similar to articlePreviews, the key is the property name and default off
     let streamingQuotes = Feature(requiresRestart: true)
 
-    /// This feature will *will* require a restart on change, and defaults to on.
+    /// This feature will require a restart on change, and defaults to on.
     let newHomeTab = Feature(requiresRestart: true, defaultState: true)
 
     /// This feature will be stored under the custom key "kPreviousKey". This is
@@ -57,7 +57,7 @@ import YMOverride
     /// Additionally, all other Feature arguments are supported including `key: String?`
     @FeatureFlag(requiresRestart: true) var darkModeEnabled = true
 
-    /// This is a "dynamic feature" in that it's default value is comuted on-demand
+    /// This is a "dynamic feature" in that it's default value is computed on-demand
     /// each time it is needed. This is especially useful when the runtime state
     /// is used to decide on a default, or for remotely controlled defaults.
     let aRemoteFeature = DynamicFeature { _ in
@@ -74,7 +74,7 @@ import YMOverride
     }
 
     /// This is a "dynamic feature" declared by property wrapper. This version does not
-    /// support dirrectly setting the property value to an initial value.
+    /// support directly setting the property value to an initial value.
     @DynamicFeatureFlag({ _ in
         // This feature defaults to "enabled" only on Wednesdays.
         let components = Calendar.current.dateComponents(Set([.weekday]), from: Date())

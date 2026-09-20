@@ -6,7 +6,7 @@ import UIKit
 
 extension String {
 
-    /// Concert camel cased strings "newURLFormatHere" into seperate words "New URL Format Here"
+    /// Concert camel cased strings "newURLFormatHere" into separate words "New URL Format Here"
     var unCamelCased: String {
         // Split camel-cased string into words at each "hump"
         // "newURLFormat" -> "new URLFormat"
